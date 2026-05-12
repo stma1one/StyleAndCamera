@@ -14,6 +14,7 @@ namespace DIExample.ViewModels
 	{
 		private string? playerName;
 		private PlayerScore? _player;
+		
 
 		// המאפיין שיחזיק את נתוני השחקן שיוצגו במסך
 		public PlayerScore? Player
@@ -38,6 +39,8 @@ namespace DIExample.ViewModels
 				OnPropertyChanged();
 			}
 		}
+
+		public DateTime currentDate { get; set; } = DateTime.Today;
 		public PlayerDetailsViewModel()
 		{
 			// הבנאי כרגע ריק, הנתונים יגיעו דרך הניווט

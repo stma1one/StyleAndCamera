@@ -88,13 +88,14 @@
             <!--  השארתי כאן HorizontalStackLayout כי מדובר בשני פריטים בשורה אחת  -->
             <HorizontalStackLayout
                 Grid.Row="3"
+                FlowDirection="RightToLeft"
                 HorizontalOptions="Center"
                 Spacing="10">
                 <Label
                     FontSize="16"
                     Text="תאריך:"
                     TextColor="Gray" />
-
+                <Label Text="{Binding currentDate}" TextColor="CadetBlue" />
             </HorizontalStackLayout>
             <Label
                 Grid.Row="4"
