@@ -7,6 +7,15 @@
     xmlns:viewmodels="clr-namespace:DIExample.ViewModels"
     x:DataType="viewmodels:ScorePageViewModel"
     FlowDirection="RightToLeft">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style TargetType="Button">
+                <Setter Property="CornerRadius" Value="75" />
+                <Setter Property="BackgroundColor" Value="Green" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
     <VerticalStackLayout
         Padding="30"
         HorizontalOptions="Center"
@@ -97,6 +106,7 @@
                                     VerticalOptions="Center" />
                                 <Button
                                     Grid.Column="2"
+                                    BackgroundColor="Yellow"
                                     Command="{Binding x:DataType='viewmodels:ScorePageViewModel', Source={RelativeSource AncestorType={x:Type viewmodels:ScorePageViewModel}}, Path=ShowPlayerDetailsCommand}"
                                     CommandParameter="{Binding .}"
                                     Text="הצג פרטים" />

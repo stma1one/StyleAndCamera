@@ -8,6 +8,7 @@
     Title="פרטי שחקן"
     x:DataType="viewmodels:PlayerDetailsViewModel">
 
+
     <!--  שימוש ב-ScrollView למקרה שהמסך יהיה קטן והתוכן יחרוג  -->
     <ScrollView>
         <!--  שימוש ב-Grid לפריסת כלל המסך  -->
@@ -32,8 +33,10 @@
                         RadiusX="75"
                         RadiusY="75" />
                 </Image.Clip>
+                <Image.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding TakePhotoCommand}" />
+                </Image.GestureRecognizers>
             </Image>
-
             <!--  שורה 1: שם השחקן  -->
             <Label
                 Grid.Row="1"
@@ -79,7 +82,7 @@
                         FontSize="48"
                         HorizontalOptions="Center"
                         Text="{Binding Player.Score}"
-                        TextColor="Green" />
+                        TextColor="{Binding Player.Score, ConverterParameter=660, Converter={StaticResource ScoreColorConverter}}" />
 
                 </Grid>
             </Border>
@@ -91,16 +94,13 @@
                 FlowDirection="RightToLeft"
                 HorizontalOptions="Center"
                 Spacing="10">
+
                 <Label
-                    FontSize="16"
-                    Text="תאריך:"
-                    TextColor="Gray" />
-                <Label Text="{Binding currentDate}" TextColor="CadetBlue" />
+                    FontSize="24"
+                    Text="{Binding currentDate, StringFormat='תאריך:{0:dd/MM/yyyy}'}"
+                    TextColor="CadetBlue" />
+                <Button Command="{Binding PickPhotoCommand}" Text="בחר תמונה" />
             </HorizontalStackLayout>
-            <Label
-                Grid.Row="4"
-                FontSize="24"
-                Text="{Binding PlayerName}" />
 
         </Grid>
     </ScrollView>

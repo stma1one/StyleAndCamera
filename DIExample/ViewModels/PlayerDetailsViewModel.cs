@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Windows.Input;
 
 namespace DIExample.ViewModels
 {
@@ -15,6 +16,8 @@ namespace DIExample.ViewModels
 		private string? playerName;
 		private PlayerScore? _player;
 		
+		public ICommand TakePhotoCommand{get;private set;}
+		public ICommand PickPhotoCommand{get;private set;}
 
 		// המאפיין שיחזיק את נתוני השחקן שיוצגו במסך
 		public PlayerScore? Player
@@ -44,8 +47,36 @@ namespace DIExample.ViewModels
 		public PlayerDetailsViewModel()
 		{
 			// הבנאי כרגע ריק, הנתונים יגיעו דרך הניווט
+
+			PickPhotoCommand = new Command(async () => { await PickPhotoAsync(); });
+			TakePhotoCommand = new Command(async () => { await TakePhotoAsync(); });
 		}
-	
+
+		private async Task TakePhotoAsync()
+		{
+			if (MediaPicker.Default.IsCaptureSupported)
+			{
+				FileResult photo = await MediaPicker.Default.CapturePhotoAsync();
+
+				if (photo != null)
+				{
+					// save the file into local storage
+					string localFilePath = Path.Combine(FileSystem.CacheDirectory, photo.FileName);
+
+					using Stream sourceStream = await photo.OpenReadAsync();
+					using FileStream localFileStream = File.OpenWrite(localFilePath);
+
+					await sourceStream.CopyToAsync(localFileStream);
+					Player.ProfileImage = localFilePath;
+				}
+			}
+		}
+
+		private async Task PickPhotoAsync()
+		{
+			throw new NotImplementedException();
+		}
+
 		public void ApplyQueryAttributes(IDictionary<string?, object> query)
 		{
 			Player = query["player"] as PlayerScore;
